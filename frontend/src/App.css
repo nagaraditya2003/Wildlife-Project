@@ -1,0 +1,435 @@
+/* ============================================================
+   APP.CSS — EWCC Wildlife Conservation Classifier
+   Organized by: Global → Navbar → Layout → Home →
+                 Analysis Pages → Result Pages → Species DB →
+                 Detection Log → Utilities
+   ============================================================ */
+
+
+/* ─── 1. GLOBAL ─────────────────────────────────────────────── */
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+
+/* ─── 2. NAVBAR ─────────────────────────────────────────────── */
+
+.navbar-forest {
+  background: linear-gradient(90deg, #1B5E20, #2E7D32, #388E3C);
+  padding: 5px 0;
+  border-bottom: 2px solid #81C784;
+  z-index: 10000;
+}
+
+.navbar-forest .navbar-brand {
+  color: white !important;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.navbar-forest .navbar-brand i {
+  color: #FFD54F;
+}
+
+.navbar-forest .nav-link {
+  color: white !important;
+  font-weight: 500;
+  margin-left: 10px;
+  transition: 0.3s ease;
+}
+
+.navbar-forest .nav-link:hover {
+  color: #FFD54F !important;
+  transform: translateY(-2px);
+}
+
+.navbar-forest .btn-warning {
+  font-weight: 600;
+}
+
+.navbar-forest .btn-warning:hover {
+  box-shadow: 0 0 10px rgba(255, 213, 79, 0.7);
+  transform: translateY(-1px);
+}
+
+.dropdown-menu {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  padding: 8px;
+  z-index: 10001;
+  position: absolute;
+}
+
+.dropdown-item:hover {
+  background: #82af85;
+  color: #1a641f;
+}
+
+.hover-success:hover {
+  color: #198754 !important;
+  transition: 0.3s;
+}
+
+
+/* ─── 3. LAYOUT — LIVE TICKER ───────────────────────────────── */
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  background: #28a745;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  animation: liveBlink 1.5s infinite;
+}
+
+
+/* ─── 4. HOME PAGE ──────────────────────────────────────────── */
+
+.wildlife-image {
+  width: 100%;
+  border-radius: 20%;
+}
+/* .wildlife-image {
+  border-radius: 20px;
+  border: 3px solid #2E7D32;
+  box-shadow: 0 0 30px rgba(46, 125, 50, 0.4);
+} */
+/* How It Works section */
+.how-it-works {
+  background: #f8f9fa;
+}
+
+.section-divider {
+  width: 80px;
+  height: 3px;
+  background: #2e7d32;
+  margin: 10px auto 0;
+  border: none;
+}
+
+.work-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+.work-icon {
+  width: 70px;
+  height: 70px;
+  background: #e8f5e9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  font-size: 26px;
+  color: #2e7d32;
+}
+
+/* Region cards on home */
+.region-card {
+  background: white;
+  transition: 0.3s;
+  border-top: 4px solid #2E7D32;
+}
+
+.region-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.region-icon {
+  font-size: 2.5rem;
+}
+
+
+/* ─── 5. ANALYSIS PAGES (Image / Audio / Video) ─────────────── */
+
+/* Shared AI status bar */
+.ai-status {
+  font-size: 14px;
+}
+
+/* Scan line that moves top → bottom over preview */
+@keyframes scanMove {
+  0%   { top: 0; }
+  100% { top: 100%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #2E7D32;
+  animation: scanMove 2.5s infinite;
+}
+
+/* Image preview wrapper */
+.preview-container {
+  position: relative;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* Video preview wrapper */
+.video-preview-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+}
+
+.video-preview {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* AI card shimmer effect */
+@keyframes scanShimmer {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+.ai-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: scanShimmer 3s infinite;
+}
+
+/* Scanning text pulse */
+@keyframes scanText {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+.scanning-text {
+  animation: scanText 2s infinite;
+}
+
+/* Primary CTA button */
+.btn-green-main {
+  background: linear-gradient(135deg, #2E7D32, #43A047);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-green-main:hover {
+  background: linear-gradient(135deg, #1B5E20, #2E7D32);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ─── 6. RESULT PAGES (Image / Audio / Video Result) ────────── */
+
+.results-wrapper {
+  padding: 3rem 0;
+  background-color: #f8fbf8;
+  min-height: 80vh;
+}
+
+.result-card {
+  background: white;
+  border-radius: 15px;
+  border: none;
+  border-left: 5px solid #2E7D32;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.result-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.result-img-container {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.result-species {
+  color: #1B5E20;
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-transform: capitalize;
+}
+
+.result-header {
+  font-weight: 600;
+}
+
+.result-timestamp {
+  font-size: 0.9rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.confidence-badge {
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  display: inline-block;
+  border: 1px solid #C8E6C9;
+}
+
+.classification-box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.btn-save-species {
+  background: #2e7d32;
+  color: white;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn-save-species:hover {
+  background: #1b5e20;
+  transform: translateY(-2px);
+}
+
+.btn-view-details {
+  background: transparent;
+  border: 2px solid #2E7D32;
+  color: #2E7D32;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-view-details:hover {
+  background: #2E7D32;
+  color: white;
+}
+
+
+/* ─── 7. SPECIES DATABASE ───────────────────────────────────── */
+
+/* IUCN status left-border colors on species cards */
+.status-critically-endangered {
+  border-left: 6px solid #ff0000;
+  background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+}
+
+.status-endangered {
+  border-left: 6px solid #ff6a00;
+  background: linear-gradient(135deg, #fff8f2, #ffe9dc);
+}
+
+.status-vulnerable {
+  border-left: 6px solid #ffd500;
+  background: linear-gradient(135deg, #fffdea, #fff6c4);
+}
+
+.status-near-threatened {
+  border-left: 6px solid #17a2b8;
+  background: linear-gradient(135deg, #f0fbff, #d9f4fb);
+}
+
+.status-least-concern {
+  border-left: 6px solid #3cb043;
+  background: linear-gradient(135deg, #f2fff3, #e0ffe3);
+}
+
+.status-unknown {
+  border-left: 6px solid #999;
+  background: #f5f5f5;
+}
+
+
+/* ─── 8. DETECTION LOG ──────────────────────────────────────── */
+
+.dashboard-card {
+  transition: 0.3s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.no-results-box {
+  text-align: center;
+  padding: 50px;
+  border: 2px dashed #ccc;
+  border-radius: 20px;
+  color: #888;
+}
+/* .hero-section{
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5))
+  url('/pexels.jpeg') center/cover no-repeat;
+} */
+
+
+/* ─── 9. UTILITIES ──────────────────────────────────────────── */
+
+.transition-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.transition-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.shadow-hover {
+  transition: all 0.3s ease;
+}
+
+.shadow-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}

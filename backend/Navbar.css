@@ -1,0 +1,96 @@
+/* ---------- NAVBAR ANIMAL ANIMATION ---------- */
+
+.navbar-forest {
+  background: linear-gradient(90deg,#1B5E20,#2E7D32,#388E3C);
+  padding: 14px 0;
+  border-bottom: 2px solid #81C784;
+  position: relative;
+  overflow: visible; /* important */
+}
+
+/* Brand */
+
+.navbar-forest .navbar-brand {
+  color: white !important;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+.navbar-forest .navbar-brand i {
+  color: #FFD54F;
+}
+
+/* Nav Links */
+
+.navbar-forest .nav-link {
+  color: white !important;
+  font-weight: 500;
+  margin-left: 10px;
+  transition: 0.3s ease;
+}
+
+.navbar-forest .nav-link:hover {
+  color: #FFD54F !important;
+  transform: translateY(-2px);
+}
+
+/* Analyze Button */
+
+.navbar-forest .btn-warning {
+  font-weight: 600;
+}
+
+/* Dropdown */
+
+.dropdown-menu{
+  border-radius:12px;
+  border:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+  padding:8px;
+}
+
+.dropdown-item:hover {
+  background: #E8F5E9;
+  color: #1B5E20;
+}
+
+/* Fix dropdown hiding behind content */
+
+.navbar-forest{
+  z-index: 1050;
+}
+
+.dropdown-menu{
+  z-index: 2000;
+}
+/* FIX DROPDOWN HIDING */
+
+.navbar {
+  z-index: 10000;
+}
+
+.navbar .dropdown-menu {
+  z-index: 10001;
+  position: absolute;
+}
+.navbar-forest .btn-warning:hover{
+  box-shadow: 0 0 10px rgba(255,213,79,0.7);
+  transform: translateY(-1px);
+}
+/* Live monitoring green dot */
+
+.live-dot{
+  width:8px;
+  height:8px;
+  background:#28a745;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:6px;
+  animation:liveBlink 1.5s infinite;
+}
+
+@keyframes liveBlink{
+  0%{opacity:1;}
+  50%{opacity:0.3;}
+  100%{opacity:1;}
+}
